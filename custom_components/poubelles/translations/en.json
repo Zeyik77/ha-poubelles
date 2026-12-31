@@ -1,0 +1,366 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Your bins",
+        "description": "Two bins are ready: brown on Friday, yellow on Tuesday. Change days, colours and everything else on the card.",
+        "data": {
+          "notify": "Who to notify?",
+          "eve": "Reminder the evening before at"
+        },
+        "data_description": {
+          "notify": "One or more phones. You can also choose later."
+        },
+        "sections": {
+          "more": {
+            "name": "More reminders",
+            "description": "Second reminder, critical alert, collection morning, bringing the bin back.",
+            "data": {
+              "reminder": "Second reminder if the bin is not out",
+              "critical": "Critical alert if the bin is still not out",
+              "morning": "On collection morning",
+              "back": "To bring the bin back",
+              "end": "Collection considered done at"
+            },
+            "data_description": {
+              "reminder": "The evening before. Empty: none.",
+              "critical": "The evening before. Rings at full volume, even in silent or Focus mode. Empty: none.",
+              "morning": "Empty: none.",
+              "back": "On collection day. Empty: not tracked.",
+              "end": "The bin then moves on to its next collection."
+            }
+          }
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Already installed."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Settings",
+        "menu_options": {
+          "reminders": "Phones and times",
+          "texts": "Wording and look"
+        }
+      },
+      "reminders": {
+        "title": "Phones and times",
+        "data": {
+          "notify": "Who to notify?",
+          "eve": "Reminder the evening before at"
+        },
+        "data_description": {
+          "notify": "One or more phones. You can also choose later."
+        },
+        "sections": {
+          "more": {
+            "name": "More reminders",
+            "description": "Second reminder, critical alert, collection morning, bringing the bin back.",
+            "data": {
+              "reminder": "Second reminder if the bin is not out",
+              "critical": "Critical alert if the bin is still not out",
+              "morning": "On collection morning",
+              "back": "To bring the bin back",
+              "end": "Collection considered done at"
+            },
+            "data_description": {
+              "reminder": "The evening before. Empty: none.",
+              "critical": "The evening before. Rings at full volume, even in silent or Focus mode. Empty: none.",
+              "morning": "Empty: none.",
+              "back": "On collection day. Empty: not tracked.",
+              "end": "The bin then moves on to its next collection."
+            }
+          }
+        }
+      },
+      "texts": {
+        "title": "Wording and look",
+        "description": "Empty: default wording. Variables: {vars}. Any Home Assistant template works.",
+        "data": {
+          "title_notif": "Title, evening and morning",
+          "title_reminder": "Second reminder title",
+          "title_critical": "Critical alert title",
+          "text_eve": "Evening text",
+          "text_reminder": "Second reminder text",
+          "text_critical": "Critical alert text",
+          "text_morning": "Morning text",
+          "notif_icon": "Icon",
+          "notif_color_mode": "Colour",
+          "notif_color": "Custom colour"
+        },
+        "data_description": {
+          "notif_icon": "Empty: no icon.",
+          "notif_color": "Used when Custom is selected."
+        }
+      }
+    }
+  },
+  "selector": {
+    "holidays": {
+      "options": {
+        "choisir": "I choose the date",
+        "non": "Unchanged",
+        "veille_3": "Day before (1 January, 1 May, 25 December)",
+        "lendemain_3": "Day after (1 January, 1 May, 25 December)",
+        "veille": "Day before (all French holidays)",
+        "lendemain": "Day after (all French holidays)"
+      }
+    },
+    "notif_color_mode": {
+      "options": {
+        "bac": "Bin colour",
+        "perso": "Custom",
+        "aucune": "None"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "stage": {
+        "name": "To do",
+        "state": {
+          "sortir": "Take out",
+          "rentrer": "Bring back",
+          "dehors": "Out",
+          "attente": "Nothing to do",
+          "aucune": "No collection planned"
+        }
+      },
+      "next": {
+        "name": "Next collection"
+      },
+      "bin_next": {
+        "name": "Next collection"
+      }
+    },
+    "binary_sensor": {
+      "due": {
+        "name": "Due"
+      },
+      "bin_due": {
+        "name": "Due"
+      }
+    },
+    "switch": {
+      "bin_out": {
+        "name": "Out"
+      }
+    },
+    "button": {
+      "done": {
+        "name": "Done"
+      },
+      "test": {
+        "name": "Test notification"
+      }
+    },
+    "calendar": {
+      "collections": {
+        "name": "Collections"
+      }
+    }
+  },
+  "services": {
+    "mark_out": {
+      "name": "Bin taken out",
+      "description": "Marks bins as out for their next collection. Without a bin: all due bins.",
+      "fields": {
+        "bin": {
+          "name": "Bin",
+          "description": "Bin identifier, for example marron."
+        }
+      }
+    },
+    "mark_back": {
+      "name": "Bin brought back",
+      "description": "Marks bins as brought back. Without a bin: all of them.",
+      "fields": {
+        "bin": {
+          "name": "Bin",
+          "description": "Bin identifier, for example marron."
+        }
+      }
+    },
+    "undo_out": {
+      "name": "Undo",
+      "description": "The bin is not out after all.",
+      "fields": {
+        "bin": {
+          "name": "Bin",
+          "description": "Bin identifier, for example marron."
+        }
+      }
+    },
+    "add_bin": {
+      "name": "Add a bin",
+      "description": "Creates a bin and its entities.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Displayed name."
+        },
+        "color": {
+          "name": "Colour",
+          "description": "Formatted as #8d6e63."
+        },
+        "kind": {
+          "name": "Type",
+          "description": "Symbol drawn on the bin."
+        },
+        "weekdays": {
+          "name": "Days",
+          "description": "0 for Monday, 6 for Sunday."
+        },
+        "interval": {
+          "name": "Frequency",
+          "description": "Every N weeks."
+        },
+        "anchor": {
+          "name": "Known date",
+          "description": "A collection date, to align the weeks."
+        },
+        "months": {
+          "name": "Months",
+          "description": "1 to 12. Empty: all year."
+        },
+        "holidays": {
+          "name": "Public holidays",
+          "description": "What happens to a collection on a holiday."
+        },
+        "notify": {
+          "name": "Reminders",
+          "description": "Send reminders for this bin."
+        }
+      }
+    },
+    "update_bin": {
+      "name": "Update a bin",
+      "description": "Changes the settings of a bin.",
+      "fields": {
+        "bin": {
+          "name": "Bin",
+          "description": "Bin identifier, for example marron."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Displayed name."
+        },
+        "color": {
+          "name": "Colour",
+          "description": "Formatted as #8d6e63."
+        },
+        "kind": {
+          "name": "Type",
+          "description": "Symbol drawn on the bin."
+        },
+        "weekdays": {
+          "name": "Days",
+          "description": "0 for Monday, 6 for Sunday."
+        },
+        "interval": {
+          "name": "Frequency",
+          "description": "Every N weeks."
+        },
+        "anchor": {
+          "name": "Known date",
+          "description": "A collection date, to align the weeks."
+        },
+        "months": {
+          "name": "Months",
+          "description": "1 to 12. Empty: all year."
+        },
+        "holidays": {
+          "name": "Public holidays",
+          "description": "What happens to a collection on a holiday."
+        },
+        "notify": {
+          "name": "Reminders",
+          "description": "Send reminders for this bin."
+        }
+      }
+    },
+    "delete_bin": {
+      "name": "Delete a bin",
+      "description": "Deletes a bin and its entities.",
+      "fields": {
+        "bin": {
+          "name": "Bin",
+          "description": "Bin identifier, for example marron."
+        }
+      }
+    },
+    "move_date": {
+      "name": "Move a collection",
+      "description": "Changes the date of a single collection.",
+      "fields": {
+        "bin": {
+          "name": "Bin",
+          "description": "Bin identifier, for example marron."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Usual collection date."
+        },
+        "to": {
+          "name": "New date",
+          "description": "Actual collection date."
+        }
+      }
+    },
+    "cancel_date": {
+      "name": "Cancel a collection",
+      "description": "No collection on this date.",
+      "fields": {
+        "bin": {
+          "name": "Bin",
+          "description": "Bin identifier, for example marron."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Usual collection date."
+        }
+      }
+    },
+    "restore_date": {
+      "name": "Restore a collection",
+      "description": "Goes back to the usual date.",
+      "fields": {
+        "bin": {
+          "name": "Bin",
+          "description": "Bin identifier, for example marron."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Usual collection date."
+        }
+      }
+    },
+    "add_date": {
+      "name": "Add a collection",
+      "description": "Adds an exceptional collection.",
+      "fields": {
+        "bin": {
+          "name": "Bin",
+          "description": "Bin identifier, for example marron."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Usual collection date."
+        }
+      }
+    },
+    "test_notification": {
+      "name": "Test notification",
+      "description": "Sends a sample reminder to the chosen phones.",
+      "fields": {
+        "critical": {
+          "name": "Critical alert",
+          "description": "Sends the critical alert, which rings even in silent mode."
+        }
+      }
+    }
+  }
+}

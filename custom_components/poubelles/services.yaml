@@ -1,0 +1,188 @@
+mark_out:
+  fields:
+    bin:
+      required: false
+      selector:
+        text:
+mark_back:
+  fields:
+    bin:
+      required: false
+      selector:
+        text:
+undo_out:
+  fields:
+    bin:
+      required: true
+      selector:
+        text:
+add_bin:
+  fields:
+    name:
+      required: true
+      selector:
+        text:
+    color:
+      required: false
+      selector:
+        text:
+    kind:
+      required: false
+      selector:
+        select:
+          options:
+            - "ordures"
+            - "tri"
+            - "verre"
+            - "vegetaux"
+            - "papier"
+    weekdays:
+      required: false
+      selector:
+        object:
+    interval:
+      required: false
+      selector:
+        number:
+          min: 1
+          max: 4
+          mode: box
+    anchor:
+      required: false
+      selector:
+        date:
+    months:
+      required: false
+      selector:
+        object:
+    holidays:
+      required: false
+      selector:
+        select:
+          options:
+            - "choisir"
+            - "non"
+            - "veille_3"
+            - "lendemain_3"
+            - "veille"
+            - "lendemain"
+          translation_key: holidays
+    notify:
+      required: false
+      selector:
+        boolean:
+update_bin:
+  fields:
+    bin:
+      required: true
+      selector:
+        text:
+    name:
+      required: false
+      selector:
+        text:
+    color:
+      required: false
+      selector:
+        text:
+    kind:
+      required: false
+      selector:
+        select:
+          options:
+            - "ordures"
+            - "tri"
+            - "verre"
+            - "vegetaux"
+            - "papier"
+    weekdays:
+      required: false
+      selector:
+        object:
+    interval:
+      required: false
+      selector:
+        number:
+          min: 1
+          max: 4
+          mode: box
+    anchor:
+      required: false
+      selector:
+        date:
+    months:
+      required: false
+      selector:
+        object:
+    holidays:
+      required: false
+      selector:
+        select:
+          options:
+            - "choisir"
+            - "non"
+            - "veille_3"
+            - "lendemain_3"
+            - "veille"
+            - "lendemain"
+          translation_key: holidays
+    notify:
+      required: false
+      selector:
+        boolean:
+delete_bin:
+  fields:
+    bin:
+      required: true
+      selector:
+        text:
+move_date:
+  fields:
+    bin:
+      required: true
+      selector:
+        text:
+    date:
+      required: true
+      selector:
+        date:
+    to:
+      required: true
+      selector:
+        date:
+cancel_date:
+  fields:
+    bin:
+      required: true
+      selector:
+        text:
+    date:
+      required: true
+      selector:
+        date:
+restore_date:
+  fields:
+    bin:
+      required: true
+      selector:
+        text:
+    date:
+      required: true
+      selector:
+        date:
+add_date:
+  fields:
+    bin:
+      required: true
+      selector:
+        text:
+    date:
+      required: true
+      selector:
+        date:
+test_notification:
+  fields:
+    critical:
+      required: false
+      selector:
+        boolean:

@@ -1,0 +1,22 @@
+{
+  "domain": "poubelles",
+  "name": "Poubelles",
+  "after_dependencies": [
+    "frontend",
+    "lovelace"
+  ],
+  "codeowners": [
+    "@Zeyik77"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "http"
+  ],
+  "documentation": "https://github.com/Zeyik77/ha-poubelles",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/Zeyik77/ha-poubelles/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}

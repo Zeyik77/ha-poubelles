@@ -1,0 +1,41 @@
+name: Suivi de Home Assistant
+
+# Chaque lundi : l'intégration fonctionne-t-elle encore avec la dernière version de Home Assistant ?
+# Un échec prévient le propriétaire du dépôt par mail. Rien n'est publié.
+on:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  derniere-version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Installer la dernière version de Home Assistant
+        run: |
+          python -m venv /tmp/ha
+          /tmp/ha/bin/pip install -U homeassistant
+          /tmp/ha/bin/python - <<'PY'
+          import json, urllib.request
+          from homeassistant.const import __version__ as installee
+          derniere = json.load(urllib.request.urlopen("https://pypi.org/pypi/homeassistant/json"))["info"]["version"]
+          print(f"Installée : {installee}, dernière publiée : {derniere}")
+          if installee != derniere:
+              raise SystemExit("Dernière version non installable ici : augmenter sans doute python-version dans ce fichier.")
+          PY
+      - name: Installer l'intégration, s'en servir, l'enlever
+        run: /tmp/ha/bin/python tests/essai_ha.py
+
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master

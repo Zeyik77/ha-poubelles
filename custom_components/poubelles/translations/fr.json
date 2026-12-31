@@ -1,0 +1,366 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tes poubelles",
+        "description": "Deux bacs sont déjà prêts : marron le vendredi, jaune le mardi. Tu changes les jours, les couleurs et tout le reste sur la carte.",
+        "data": {
+          "notify": "Qui prévenir ?",
+          "eve": "Rappel la veille à"
+        },
+        "data_description": {
+          "notify": "Un ou plusieurs téléphones. Tu peux aussi le choisir plus tard."
+        },
+        "sections": {
+          "more": {
+            "name": "Autres rappels",
+            "description": "Relance, alerte critique, matin de la collecte, rentrée du bac.",
+            "data": {
+              "reminder": "Relance si le bac n'est pas sorti",
+              "critical": "Alerte critique si le bac n'est toujours pas sorti",
+              "morning": "Le matin de la collecte",
+              "back": "Pour rentrer le bac",
+              "end": "Collecte considérée comme passée à"
+            },
+            "data_description": {
+              "reminder": "La veille. Vide : pas de relance.",
+              "critical": "La veille. Sonne à plein volume, même en silencieux ou en mode Concentration. Vide : pas d'alerte.",
+              "morning": "Vide : pas de rappel le matin.",
+              "back": "Le jour de la collecte. Vide : la rentrée du bac n'est pas suivie.",
+              "end": "Le bac passe alors à la collecte suivante."
+            }
+          }
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Déjà installée."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Réglages",
+        "menu_options": {
+          "reminders": "Téléphones et heures",
+          "texts": "Textes et apparence"
+        }
+      },
+      "reminders": {
+        "title": "Téléphones et heures",
+        "data": {
+          "notify": "Qui prévenir ?",
+          "eve": "Rappel la veille à"
+        },
+        "data_description": {
+          "notify": "Un ou plusieurs téléphones. Tu peux aussi le choisir plus tard."
+        },
+        "sections": {
+          "more": {
+            "name": "Autres rappels",
+            "description": "Relance, alerte critique, matin de la collecte, rentrée du bac.",
+            "data": {
+              "reminder": "Relance si le bac n'est pas sorti",
+              "critical": "Alerte critique si le bac n'est toujours pas sorti",
+              "morning": "Le matin de la collecte",
+              "back": "Pour rentrer le bac",
+              "end": "Collecte considérée comme passée à"
+            },
+            "data_description": {
+              "reminder": "La veille. Vide : pas de relance.",
+              "critical": "La veille. Sonne à plein volume, même en silencieux ou en mode Concentration. Vide : pas d'alerte.",
+              "morning": "Vide : pas de rappel le matin.",
+              "back": "Le jour de la collecte. Vide : la rentrée du bac n'est pas suivie.",
+              "end": "Le bac passe alors à la collecte suivante."
+            }
+          }
+        }
+      },
+      "texts": {
+        "title": "Textes et apparence",
+        "description": "Vide : texte d'origine. Variables : {vars}. Tout modèle Home Assistant est accepté.",
+        "data": {
+          "title_notif": "Titre, la veille et le matin",
+          "title_reminder": "Titre de la relance",
+          "title_critical": "Titre de l'alerte critique",
+          "text_eve": "Texte de la veille",
+          "text_reminder": "Texte de la relance",
+          "text_critical": "Texte de l'alerte critique",
+          "text_morning": "Texte du matin",
+          "notif_icon": "Icône",
+          "notif_color_mode": "Couleur",
+          "notif_color": "Couleur personnalisée"
+        },
+        "data_description": {
+          "notif_icon": "Vide : aucune icône.",
+          "notif_color": "Utilisée si « Personnalisée » est choisi."
+        }
+      }
+    }
+  },
+  "selector": {
+    "holidays": {
+      "options": {
+        "choisir": "Je choisis la date",
+        "non": "Inchangée",
+        "veille_3": "Avancée la veille (1er janvier, 1er mai, 25 décembre)",
+        "lendemain_3": "Reportée au lendemain (1er janvier, 1er mai, 25 décembre)",
+        "veille": "Avancée la veille (tous les jours fériés)",
+        "lendemain": "Reportée au lendemain (tous les jours fériés)"
+      }
+    },
+    "notif_color_mode": {
+      "options": {
+        "bac": "Celle du bac",
+        "perso": "Personnalisée",
+        "aucune": "Aucune"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "stage": {
+        "name": "À faire",
+        "state": {
+          "sortir": "À sortir",
+          "rentrer": "À rentrer",
+          "dehors": "Dehors",
+          "attente": "Rien à faire",
+          "aucune": "Aucune collecte prévue"
+        }
+      },
+      "next": {
+        "name": "Prochaine collecte"
+      },
+      "bin_next": {
+        "name": "Prochaine collecte"
+      }
+    },
+    "binary_sensor": {
+      "due": {
+        "name": "À sortir"
+      },
+      "bin_due": {
+        "name": "À sortir"
+      }
+    },
+    "switch": {
+      "bin_out": {
+        "name": "Sortie"
+      }
+    },
+    "button": {
+      "done": {
+        "name": "C'est fait"
+      },
+      "test": {
+        "name": "Tester la notification"
+      }
+    },
+    "calendar": {
+      "collections": {
+        "name": "Collectes"
+      }
+    }
+  },
+  "services": {
+    "mark_out": {
+      "name": "Bac sorti",
+      "description": "Marque des bacs comme sortis pour leur prochaine collecte. Sans bac : tous ceux à sortir.",
+      "fields": {
+        "bin": {
+          "name": "Bac",
+          "description": "Identifiant du bac, par exemple marron."
+        }
+      }
+    },
+    "mark_back": {
+      "name": "Bac rentré",
+      "description": "Marque des bacs comme rentrés. Sans bac : tous ceux à rentrer.",
+      "fields": {
+        "bin": {
+          "name": "Bac",
+          "description": "Identifiant du bac, par exemple marron."
+        }
+      }
+    },
+    "undo_out": {
+      "name": "Annuler la sortie",
+      "description": "Le bac n'est finalement pas sorti.",
+      "fields": {
+        "bin": {
+          "name": "Bac",
+          "description": "Identifiant du bac, par exemple marron."
+        }
+      }
+    },
+    "add_bin": {
+      "name": "Ajouter un bac",
+      "description": "Crée un bac et ses entités.",
+      "fields": {
+        "name": {
+          "name": "Nom",
+          "description": "Nom affiché."
+        },
+        "color": {
+          "name": "Couleur",
+          "description": "Au format #8d6e63."
+        },
+        "kind": {
+          "name": "Type",
+          "description": "Symbole dessiné sur le bac."
+        },
+        "weekdays": {
+          "name": "Jours",
+          "description": "0 pour lundi, 6 pour dimanche."
+        },
+        "interval": {
+          "name": "Fréquence",
+          "description": "Toutes les N semaines."
+        },
+        "anchor": {
+          "name": "Date connue",
+          "description": "Une date de collecte, pour caler les semaines."
+        },
+        "months": {
+          "name": "Mois",
+          "description": "De 1 à 12. Vide : toute l'année."
+        },
+        "holidays": {
+          "name": "Jours fériés",
+          "description": "Que devient une collecte un jour férié."
+        },
+        "notify": {
+          "name": "Rappels",
+          "description": "Envoyer des rappels pour ce bac."
+        }
+      }
+    },
+    "update_bin": {
+      "name": "Modifier un bac",
+      "description": "Change les réglages d'un bac.",
+      "fields": {
+        "bin": {
+          "name": "Bac",
+          "description": "Identifiant du bac, par exemple marron."
+        },
+        "name": {
+          "name": "Nom",
+          "description": "Nom affiché."
+        },
+        "color": {
+          "name": "Couleur",
+          "description": "Au format #8d6e63."
+        },
+        "kind": {
+          "name": "Type",
+          "description": "Symbole dessiné sur le bac."
+        },
+        "weekdays": {
+          "name": "Jours",
+          "description": "0 pour lundi, 6 pour dimanche."
+        },
+        "interval": {
+          "name": "Fréquence",
+          "description": "Toutes les N semaines."
+        },
+        "anchor": {
+          "name": "Date connue",
+          "description": "Une date de collecte, pour caler les semaines."
+        },
+        "months": {
+          "name": "Mois",
+          "description": "De 1 à 12. Vide : toute l'année."
+        },
+        "holidays": {
+          "name": "Jours fériés",
+          "description": "Que devient une collecte un jour férié."
+        },
+        "notify": {
+          "name": "Rappels",
+          "description": "Envoyer des rappels pour ce bac."
+        }
+      }
+    },
+    "delete_bin": {
+      "name": "Supprimer un bac",
+      "description": "Supprime un bac et ses entités.",
+      "fields": {
+        "bin": {
+          "name": "Bac",
+          "description": "Identifiant du bac, par exemple marron."
+        }
+      }
+    },
+    "move_date": {
+      "name": "Déplacer une collecte",
+      "description": "Change la date d'une seule collecte.",
+      "fields": {
+        "bin": {
+          "name": "Bac",
+          "description": "Identifiant du bac, par exemple marron."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Date habituelle de la collecte."
+        },
+        "to": {
+          "name": "Nouvelle date",
+          "description": "Date réelle du passage."
+        }
+      }
+    },
+    "cancel_date": {
+      "name": "Annuler une collecte",
+      "description": "Pas de passage à cette date.",
+      "fields": {
+        "bin": {
+          "name": "Bac",
+          "description": "Identifiant du bac, par exemple marron."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Date habituelle de la collecte."
+        }
+      }
+    },
+    "restore_date": {
+      "name": "Rétablir une collecte",
+      "description": "Remet la date habituelle.",
+      "fields": {
+        "bin": {
+          "name": "Bac",
+          "description": "Identifiant du bac, par exemple marron."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Date habituelle de la collecte."
+        }
+      }
+    },
+    "add_date": {
+      "name": "Ajouter une collecte",
+      "description": "Ajoute un passage exceptionnel.",
+      "fields": {
+        "bin": {
+          "name": "Bac",
+          "description": "Identifiant du bac, par exemple marron."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Date habituelle de la collecte."
+        }
+      }
+    },
+    "test_notification": {
+      "name": "Tester la notification",
+      "description": "Envoie un exemple de rappel aux téléphones choisis.",
+      "fields": {
+        "critical": {
+          "name": "Alerte critique",
+          "description": "Envoie l'alerte critique, qui sonne même en silencieux."
+        }
+      }
+    }
+  }
+}

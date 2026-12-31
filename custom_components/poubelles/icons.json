@@ -1,0 +1,90 @@
+{
+  "entity": {
+    "sensor": {
+      "stage": {
+        "default": "mdi:trash-can-outline",
+        "state": {
+          "sortir": "mdi:delete-alert",
+          "dehors": "mdi:delete-clock",
+          "rentrer": "mdi:home-import-outline"
+        }
+      },
+      "next": {
+        "default": "mdi:calendar-clock"
+      },
+      "bin_next": {
+        "default": "mdi:calendar-clock"
+      }
+    },
+    "binary_sensor": {
+      "due": {
+        "default": "mdi:trash-can-outline",
+        "state": {
+          "on": "mdi:delete-alert"
+        }
+      },
+      "bin_due": {
+        "default": "mdi:trash-can-outline",
+        "state": {
+          "on": "mdi:delete-alert"
+        }
+      }
+    },
+    "switch": {
+      "bin_out": {
+        "default": "mdi:trash-can-outline",
+        "state": {
+          "on": "mdi:delete-empty"
+        }
+      }
+    },
+    "button": {
+      "done": {
+        "default": "mdi:check"
+      },
+      "test": {
+        "default": "mdi:bell-ring-outline"
+      }
+    },
+    "calendar": {
+      "collections": {
+        "default": "mdi:trash-can-outline"
+      }
+    }
+  },
+  "services": {
+    "mark_out": {
+      "service": "mdi:trash-can-outline"
+    },
+    "mark_back": {
+      "service": "mdi:trash-can-outline"
+    },
+    "undo_out": {
+      "service": "mdi:trash-can-outline"
+    },
+    "add_bin": {
+      "service": "mdi:trash-can-outline"
+    },
+    "update_bin": {
+      "service": "mdi:trash-can-outline"
+    },
+    "delete_bin": {
+      "service": "mdi:trash-can-outline"
+    },
+    "move_date": {
+      "service": "mdi:trash-can-outline"
+    },
+    "cancel_date": {
+      "service": "mdi:trash-can-outline"
+    },
+    "restore_date": {
+      "service": "mdi:trash-can-outline"
+    },
+    "add_date": {
+      "service": "mdi:trash-can-outline"
+    },
+    "test_notification": {
+      "service": "mdi:bell-ring-outline"
+    }
+  }
+}
